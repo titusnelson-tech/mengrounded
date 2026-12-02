@@ -1,3 +1,18 @@
+import type { Metadata } from "next";
+
+export const metadata: Metadata = {
+  title: "About Titus — The Guy Behind Mengrounded",
+  description:
+    "Meet Titus: a hands-on tradesman turned coach. Why he does this work, what to expect from a conversation, and the straight-talking approach behind Mengrounded's coaching for men in Los Angeles.",
+  alternates: { canonical: "/about" },
+  openGraph: {
+    title: "About Titus — The Guy Behind Mengrounded",
+    description:
+      "Meet Titus: a hands-on tradesman turned coach. Why he does this work and what to expect from a conversation.",
+    url: "/about",
+  },
+};
+
 export default function About() {
   return (
     <div className="max-w-3xl space-y-8">

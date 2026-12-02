@@ -6,10 +6,76 @@ const inter = Inter({
   subsets: ["latin"]
 });
 
+const SITE = "https://www.mengrounded.com";
+
+const OG_TITLE = "Mengrounded | Straight-Talking Coaching for Men in Los Angeles";
+const OG_DESCRIPTION =
+  "Anger, regret, grief, relationships. If you're carrying something heavy, there's a way out. Practical, honest phone conversations with a guy who's been there. Based in Los Angeles.";
+
 export const metadata: Metadata = {
-  title: "Mengrounded | Straight-Talking Coaching for Men in Los Angeles",
-  description:
-    "Anger, regret, grief, relationships. If you're carrying something heavy, there's a way out. Practical, honest phone conversations with a guy who's been there. Based in Los Angeles.",
+  metadataBase: new URL(SITE),
+  title: {
+    default: OG_TITLE,
+    template: "%s | Mengrounded",
+  },
+  description: OG_DESCRIPTION,
+  alternates: {
+    canonical: "/",
+  },
+  openGraph: {
+    type: "website",
+    locale: "en_US",
+    siteName: "Mengrounded",
+    url: "/",
+    title: OG_TITLE,
+    description: OG_DESCRIPTION,
+    images: [
+      {
+        url: "/og-image.png",
+        width: 1600,
+        height: 840,
+        alt: "Mengrounded — Straight-Talking Coaching for Men in Los Angeles",
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: OG_TITLE,
+    description: OG_DESCRIPTION,
+    images: ["/og-image.png"],
+  },
+};
+
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Person",
+      "@id": "https://www.mengrounded.com/#person",
+      name: "Titus Nelson",
+      url: "https://www.mengrounded.com/",
+      email: "titus.nelson@gmail.com",
+      jobTitle: "Coach",
+      description:
+        "Straight-talking coaching for men: anger, regret, grief, relationships. Practical, honest phone conversations. Based in Los Angeles.",
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://www.mengrounded.com/#website",
+      url: "https://www.mengrounded.com/",
+      name: "Mengrounded",
+      publisher: { "@id": "https://www.mengrounded.com/#person" },
+    },
+    {
+      "@type": "Service",
+      name: "Phone Coaching for Men",
+      serviceType: "Life Coaching",
+      provider: { "@id": "https://www.mengrounded.com/#person" },
+      areaServed: "Los Angeles",
+      description:
+        "Practical, honest phone conversations for men working through anger, regret, grief, and relationships.",
+    },
+  ],
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
@@ -20,6 +86,10 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     >
 
       <body className="min-h-full flex flex-col bg-[var(--bg)] text-[var(--text)]">
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+        />
         <header className="bg-[var(--surface)] border-b border-[var(--border)]">
           <div className="max-w-6xl mx-auto px-4 sm:px-6 h-16 sm:h-20 flex items-center justify-between">
             <div className="flex items-center gap-3">
