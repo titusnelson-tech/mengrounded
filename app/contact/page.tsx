@@ -11,6 +11,14 @@ export const metadata: Metadata = {
     description:
       "Send a message and schedule a phone call or text with Titus. No commitment, no pressure.",
     url: "/contact",
+    images: [
+      {
+        url: "/og-image.png",
+        width: 1600,
+        height: 840,
+        alt: "Mengrounded — Straight-Talking Coaching for Men in Los Angeles",
+      },
+    ],
   },
 };
 

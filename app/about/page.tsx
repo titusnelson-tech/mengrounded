@@ -10,6 +10,14 @@ export const metadata: Metadata = {
     description:
       "Meet Titus: a hands-on tradesman turned coach. Why he does this work and what to expect from a conversation.",
     url: "/about",
+    images: [
+      {
+        url: "/og-image.png",
+        width: 1600,
+        height: 840,
+        alt: "Mengrounded — Straight-Talking Coaching for Men in Los Angeles",
+      },
+    ],
   },
 };
 
